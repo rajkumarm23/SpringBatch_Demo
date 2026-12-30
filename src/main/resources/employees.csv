@@ -1,0 +1,7 @@
+id,name,email,salary
+101,Raj,raj@gmail.com,50000
+102,Ravi,ravi@gmail.com,60000
+103,John,john@gmail.com,70000
+104,InvalidUser,invalid-email,-1000
+105,Anil,anil@gmail.com,80000
+106,TestUser,test@gmail.com,90000
