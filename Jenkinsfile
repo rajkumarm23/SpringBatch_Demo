@@ -1,10 +1,10 @@
-pipeline{
+pipeline {
 agent any
     tools {
         jdk 'JDK'
         maven 'Maven'
     }
-    stages{
+    stages {
         stage('Checkout') {
             steps {
                 echo 'Fetching source code from github repo...'
@@ -29,10 +29,10 @@ agent any
                 bat 'mvn clean package -DskipTests'
             }
         }
-        stage('artifact') {
+        stage('Artifact') {
             steps {
                 echo 'Archiving the artifact...'
-                archiveArtifacts artifacts: '**/target/*.war', fingerprint: true
+                archiveArtifacts artifacts: 'target/SpringBatch_Demo-0.0.1-SNAPSHOT.war', fingerprint: true
             }
         }
         stage('Deploy') {
@@ -54,10 +54,17 @@ agent any
                         exit /b 1
                     )
 
-                    if not exist "target\\jenkins-pcf-demo-0.0.1-SNAPSHOT.war" (
+                    if not exist "target\\SpringBatch_Demo-0.0.1-SNAPSHOT.war" (
                         echo ERROR: WAR file not found.
                         exit /b 1
                     )
+
+                    copy /Y "target\\SpringBatch_Demo-0.0.1-SNAPSHOT.war" "%TOMCAT_HOME%\\webapps\\SpringBatch_Demo.war"
+                    if errorlevel 1 (
+                        echo ERROR: Failed to deploy WAR to Tomcat.
+                        exit /b 1
+                    )
+                '''
             }
         }
     }
